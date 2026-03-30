@@ -34,6 +34,7 @@ from glance.async_.flows.plugins import plugin_opts
 import glance.async_.taskflow_executor
 import glance.common.config
 import glance.common.property_utils
+import glance.common.tracing
 import glance.common.wsgi
 import glance.image_cache
 import glance.image_cache.drivers.sqlite
@@ -61,6 +62,7 @@ _api_opts = [
         glance.async_.taskflow_executor.taskflow_executor_opts,
         glance.async_.flows.convert.convert_task_opts))),
     profiler.list_opts()[0],
+    ('tracing', glance.common.tracing.tracing_opts),
     ('paste_deploy', glance.common.config.paste_deploy_opts),
     ('wsgi', glance.common.config.wsgi_opts),
 ]

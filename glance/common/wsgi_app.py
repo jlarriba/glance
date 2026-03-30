@@ -23,6 +23,7 @@ from glance.api import common
 import glance.async_
 from glance.common import config
 from glance.common import store_utils
+from glance.common import tracing
 from glance import housekeeping
 from glance.i18n import _, _LW
 from glance import notifier
@@ -157,4 +158,6 @@ def init_app():
     run_staging_cleanup()
 
     _setup_os_profiler()
+    tracing.init_tracing()
+    atexit.register(tracing.shutdown_tracing)
     return config.load_paste_app('glance-api')

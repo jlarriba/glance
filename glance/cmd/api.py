@@ -45,6 +45,7 @@ import osprofiler.initializer
 import glance.async_
 from glance.common import config
 from glance.common import exception
+from glance.common import tracing
 from glance.common import wsgi
 from glance import notifier
 from glance import version
@@ -86,6 +87,8 @@ def main():
                 service="api",
                 host=CONF.bind_host
             )
+
+        tracing.init_tracing()
 
         # NOTE(danms): Configure system-wide threading model to use eventlet
         glance.async_.set_threadpool_model('eventlet')

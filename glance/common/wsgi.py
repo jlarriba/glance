@@ -48,6 +48,7 @@ from webob import multidict
 from glance.common import config
 from glance.common import exception
 from glance.common import store_utils
+from glance.common import tracing
 from glance.common import utils
 import glance.db
 from glance import housekeeping
@@ -273,6 +274,7 @@ CONF.register_opts(bind_opts)
 CONF.register_opts(socket_opts)
 CONF.register_opts(eventlet_opts)
 profiler_opts.set_defaults(CONF)
+tracing.register_opts(CONF)
 
 ASYNC_EVENTLET_THREAD_POOL_LIST = []
 
